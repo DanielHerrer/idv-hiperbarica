@@ -126,7 +126,7 @@ const TRADUCCIONES = {
       "Faster reflexes and a superior nerve response in high-pressure situations.",
     "perf.tag": "PERFORMANCE",
     "perf.img":
-      "Patient receiving an oxygenation session in the hyperbaric chamber",
+      "Open hyperbaric chamber, ready for a session",
 
     /* --- Contacto --- */
     "contacto.titulo": "Contact · Hyper · Instituto de la Visión",
@@ -337,7 +337,7 @@ const TRADUCCIONES = {
       "Reflexos mais rápidos e uma resposta nervosa superior em situações de alta pressão.",
     "perf.tag": "DESEMPENHO",
     "perf.img":
-      "Paciente recebendo uma sessão de oxigenação na câmara hiperbárica",
+      "Câmara hiperbárica aberta, pronta para uma sessão",
 
     /* --- Contacto --- */
     "contacto.titulo": "Contato · Hyper · Instituto de la Visión",
