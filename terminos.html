@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Aplica el tema guardado antes de pintar (evita el parpadeo) -->
+  <script>
+    try { if (localStorage.getItem("tema") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}
+  </script>
+
+  <!-- SEO básico -->
+  <title data-i18n="tyc.titulo">Términos y privacidad · Hyper · Instituto de la Visión</title>
+  <meta name="description"
+    data-i18n-attr="content:tyc.desc" content="Términos de uso y privacidad de Hyper IDV, el sitio informativo del servicio hiperbárico del Instituto de la Visión en Buenos Aires.">
+
+  <link rel="icon" href="./imgs/icon_hyper_idv.png" sizes="any">
+  <!-- Favicon (RealFaviconGenerator) -->
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="Hyper I de V" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <!-- Open Graph (para compartir en redes) -->
+  <meta property="og:site_name" content="Hyper I de V" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Términos y privacidad · Hyper · Instituto de la Visión">
+  <meta property="og:description"
+    data-i18n-attr="content:tyc.desc" content="Términos de uso y privacidad de Hyper IDV, el sitio informativo del servicio hiperbárico del Instituto de la Visión en Buenos Aires.">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Términos y privacidad · Hyper · Instituto de la Visión" />
+  <meta name="twitter:description"
+    data-i18n-attr="content:tyc.desc" content="Términos de uso y privacidad de Hyper IDV, el sitio informativo del servicio hiperbárico del Instituto de la Visión en Buenos Aires." />
+
+  <!-- Sitemap -->
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+
+  <!-- Iconos Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anybody:ital,wght@0,100..900;1,100..900&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
+    rel="stylesheet">
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="contact.css?v=3">
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="ticker">
+      <div class="ticker-track">
+        <span class="ticker-item">
+          <span data-i18n="ticker.servicio">🧬 Servicio Exclusivo del IDV con profesionales de campo</span>
+          &nbsp;•&nbsp;
+          <span data-i18n="ticker.guardia">🕒 GUARDIA ACTIVA las 24 hs</span>
+          &nbsp;•&nbsp;
+        </span>
+      </div>
+    </div>
+
+    <nav class="nav" data-i18n-attr="aria-label:nav.label" aria-label="Navegación principal">
+      <a href="index.html" class="nav-logo">
+        <img class="logo-claro" src="./imgs/logo_hyper_idv.png" alt="Logo del Instituto de la Visión"
+          data-i18n-attr="alt:nav.logo">
+        <img class="logo-oscuro" src="./imgs/logo_hyper_idv_white.png" alt="Logo del Instituto de la Visión"
+          data-i18n-attr="alt:nav.logo">
+      </a>
+
+      <!-- Preferencias: idioma + modo claro/oscuro -->
+      <div class="nav-prefs" role="group" aria-label="Idioma y tema" data-i18n-attr="aria-label:prefs.label">
+        <!-- Idioma: se ve solo la bandera actual; al tocarla se abre la lista -->
+        <div class="lang-picker">
+          <button class="lang-toggle" type="button" aria-haspopup="true" aria-expanded="false"
+            aria-controls="lang-menu" aria-label="Idioma: Español" title="Idioma: Español">
+            <img class="flag" src="./imgs/banderas/ar.svg" alt="" width="20" height="20">
+          </button>
+          <ul class="lang-menu" id="lang-menu" role="menu">
+            <li role="none">
+              <button class="lang-option" type="button" role="menuitemradio" aria-checked="true"
+                data-lang="es" lang="es" aria-label="Español">
+                <img class="flag" src="./imgs/banderas/ar.svg" alt="" width="20" height="20">
+                <span>ESP</span>
+                <i class="fa-solid fa-check" aria-hidden="true"></i>
+              </button>
+            </li>
+            <li role="none">
+              <button class="lang-option" type="button" role="menuitemradio" aria-checked="false"
+                data-lang="en" lang="en" aria-label="English">
+                <img class="flag" src="./imgs/banderas/us.svg" alt="" width="20" height="20">
+                <span>ENG</span>
+                <i class="fa-solid fa-check" aria-hidden="true"></i>
+              </button>
+            </li>
+            <li role="none">
+              <button class="lang-option" type="button" role="menuitemradio" aria-checked="false"
+                data-lang="pt" lang="pt" aria-label="Português">
+                <img class="flag" src="./imgs/banderas/br.svg" alt="" width="20" height="20">
+                <span>POR</span>
+                <i class="fa-solid fa-check" aria-hidden="true"></i>
+              </button>
+            </li>
+          </ul>
+        </div>
+        <button class="theme-btn" type="button" aria-pressed="false" aria-label="Modo oscuro" title="Modo oscuro"
+          data-i18n-attr="aria-label:tema.oscuro;title:tema.oscuro">
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <!-- Botón hamburguesa (solo se ve en responsive) -->
+      <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- Menú (links + botón) -->
+      <div class="nav-menu" id="nav-menu">
+        <ul class="nav-links">
+          <li><a href="index.html" data-i18n="nav.inicio">Inicio</a></li>
+          <li><a href="index.html#sobre" data-i18n="nav.sobre">Sobre</a></li>
+          <li><a href="contact.html" data-i18n="nav.contacto">Contacto</a></li>
+        </ul>
+        <a class="nav-btn" data-i18n="nav.masinfo" href="https://institutodelavision.com" target="_blank" rel="noopener noreferrer">
+          MÁS INFO
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ============ HERO TÉRMINOS ============ -->
+    <section id="terminos">
+      <div class="contact-hero">
+        <span class="eyebrow" data-i18n="tyc.eyebrow">Legal</span>
+        <h1 data-i18n="tyc.h1">Términos y privacidad</h1>
+        <p data-i18n="tyc.intro">Condiciones de uso y privacidad de Hyper IDV, el sitio informativo del servicio hiperbárico del
+          Instituto de la Visión.</p>
+      </div>
+    </section>
+
+    <!-- ============ TEXTO LEGAL ============ -->
+    <section class="legal" aria-label="Términos y privacidad" data-i18n-attr="aria-label:tyc.h1">
+      <div class="wrap legal-wrap">
+        <p class="legal-fecha">
+          <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+          <span data-i18n="tyc.fecha">Última actualización: 7 de diciembre de 2026</span>
+        </p>
+
+        <article class="legal-item">
+          <h2 data-i18n="tyc.s1.t">1. Sobre este sitio</h2>
+          <p data-i18n="tyc.s1.p1">Hyper IDV (hyperidv.com.ar) es un sitio web informativo que da a conocer el servicio
+            de oxigenoterapia hiperbárica que el Instituto de la Visión (en adelante, «el Instituto») ofrece en uno de
+            los pisos de su establecimiento, ubicado en Marcelo Torcuato de Alvear 2261, Ciudad Autónoma de Buenos
+            Aires, Argentina.</p>
+          <p data-i18n="tyc.s1.p2">Este sitio complementa a la web oficial del Instituto, <a
+              href="https://institutodelavision.com" target="_blank"
+              rel="noopener noreferrer">institutodelavision.com</a>, que es la fuente oficial de información
+            institucional, turnos, coberturas y políticas. El uso de este sitio implica la aceptación de estos
+            términos. Quien no esté de acuerdo con ellos debe abstenerse de utilizarlo.</p>
+        </article>
+
+        <article class="legal-item">
+          <h2 data-i18n="tyc.s2.t">2. Carácter informativo: no es consejo médico</h2>
+          <p data-i18n="tyc.s2.p1">Los contenidos de este sitio (textos, imágenes, videos y datos) tienen fines
+            exclusivamente informativos y de divulgación general. No constituyen diagnóstico, indicación de
+            tratamiento ni consejo médico, y no reemplazan la consulta con un profesional de la salud.</p>
+          <p data-i18n="tyc.s2.p2">La oxigenoterapia hiperbárica requiere una evaluación médica previa. Su indicación,
+            la cantidad de sesiones y las posibles contraindicaciones deben ser definidas por un profesional en cada
+            caso. Los beneficios, cifras y estudios mencionados son referencias generales: los resultados varían según
+            cada persona y no se garantizan.</p>
+          <p data-i18n="tyc.s2.p3">Ante una emergencia médica, se debe llamar al servicio de emergencias (SAME, 107 en
+            la Ciudad de Buenos Aires) o acudir a la guardia más cercana.</p>
+        </article>
+
+        <article class="legal-item">
+          <h2 data-i18n="tyc.s3.t">3. Turnos, atención y coberturas</h2>
+          <p data-i18n="tyc.s3.p1">Este sitio no gestiona turnos ni pagos. Las solicitudes de turno, las consultas y la
+            atención se realizan por los canales oficiales del Instituto (teléfono, WhatsApp, correo electrónico o su
+            web oficial) y se rigen por las condiciones del Instituto vigentes en ese momento. La cobertura de cada
+            obra social o prepaga depende de su plan y debe confirmarse con el Instituto antes de la atención.</p>
+        </article>
+
+        <article class="legal-item">
+          <h2 data-i18n="tyc.s4.t">4. Datos personales</h2>
+          <p data-i18n="tyc.s4.p1">Este sitio no tiene formularios ni solicita datos personales. Si el usuario se
+            comunica con el Instituto por teléfono, WhatsApp o correo electrónico, los datos que comparta serán
+            tratados por el Instituto de acuerdo con su <a href="https://institutodelavision.com/politica-de-privacidad/"
+              target="_blank" rel="noopener noreferrer">política de privacidad</a> y con la Ley N.º 25.326 de
+            Protección de los Datos Personales.</p>
+          <p data-i18n="tyc.s4.p2">El titular de los datos tiene derecho a acceder a ellos, rectificarlos y solicitar
+            su supresión, comunicándose con el Instituto por sus canales oficiales.</p>
+          <p data-i18n="tyc.s4.p3">La Agencia de Acceso a la Información Pública, en su carácter de órgano de control
+            de la Ley N.º 25.326, tiene la atribución de atender las denuncias y reclamos que interpongan quienes
+            resulten afectados en sus derechos por incumplimiento de las normas vigentes en materia de protección de
+            datos personales.</p>
+        </article>
+
+        <article class="legal-item">
+          <h2 data-i18n="tyc.s5.t">5. Preferencias guardadas en el dispositivo</h2>
+          <p data-i18n="tyc.s5.p1">Para recordar el idioma y el modo claro u oscuro elegidos, el sitio guarda esas dos
+            preferencias en el almacenamiento local del navegador del usuario. Esa información queda solo en su
+            dispositivo, no identifica a la persona y no se envía a ningún servidor. Este sitio no utiliza cookies
+            propias de seguimiento ni de publicidad. Las preferencias pueden borrarse en cualquier momento desde la
+            configuración del navegador.</p>
+        </article>
+
+        <article class="legal-item">
+          <h2 data-i18n="tyc.s6.t">6. Servicios y enlaces de terceros</h2>
+          <p data-i18n="tyc.s6.p1">Para funcionar, el sitio utiliza servicios de terceros, como Google Maps (mapa de
+            ubicación), Google Fonts (tipografías) y cdnjs (íconos). Al cargarse, estos servicios pueden recibir datos
+            técnicos de la conexión, como la dirección IP, y se rigen por sus propias políticas.</p>
+          <p data-i18n="tyc.s6.p2">El sitio también incluye enlaces a la web oficial del Instituto, Instagram, Facebook
+            y WhatsApp, entre otros. El Instituto no controla ni se responsabiliza por el contenido, la disponibilidad
+            ni las prácticas de privacidad de sitios o servicios de terceros.</p>
+        </article>
+
+        <article class="legal-item">
+          <h2 data-i18n="tyc.s7.t">7. Propiedad intelectual</h2>
+          <p data-i18n="tyc.s7.p1">Los textos, logotipos, marcas, imágenes, videos y el diseño de este sitio pertenecen
+            al Instituto de la Visión o a sus respectivos titulares, y están protegidos por la legislación de propiedad
+            intelectual. Las marcas de terceros que puedan aparecer, como las del equipamiento, pertenecen a sus
+            dueños. No se permite reproducir, modificar ni usar con fines comerciales estos contenidos sin autorización
+            previa y por escrito.</p>
+        </article>
+
+        <article class="legal-item">
+          <h2 data-i18n="tyc.s8.t">8. Exactitud de la información y cambios</h2>
+          <p data-i18n="tyc.s8.p1">Se procura que la información publicada sea correcta y esté actualizada, pero
+            horarios, teléfonos, servicios y coberturas pueden cambiar sin previo aviso. Ante cualquier diferencia,
+            prevalece la información de los canales oficiales del Instituto. Estos términos pueden modificarse en
+            cualquier momento; la versión vigente es la publicada en esta página, con su fecha de actualización.</p>
+        </article>
+
+        <article class="legal-item">
+          <h2 data-i18n="tyc.s9.t">9. Limitación de responsabilidad</h2>
+          <p data-i18n="tyc.s9.p1">En la medida permitida por la ley, el Instituto no será responsable por daños
+            derivados de decisiones tomadas únicamente sobre la base de la información de este sitio, de
+            interrupciones o errores técnicos del sitio, ni del contenido o funcionamiento de servicios de terceros.
+            Nada de lo dispuesto en estos términos limita los derechos que la normativa vigente, incluida la de defensa
+            del consumidor, reconoce a los usuarios.</p>
+        </article>
+
+        <article class="legal-item">
+          <h2 data-i18n="tyc.s10.t">10. Idiomas</h2>
+          <p data-i18n="tyc.s10.p1">Este sitio puede verse en español, inglés y portugués. Las traducciones se ofrecen
+            como cortesía; ante cualquier diferencia de interpretación, prevalece la versión en español.</p>
+        </article>
+
+        <article class="legal-item">
+          <h2 data-i18n="tyc.s11.t">11. Ley aplicable y jurisdicción</h2>
+          <p data-i18n="tyc.s11.p1">Estos términos se rigen por las leyes de la República Argentina. Cualquier
+            controversia se someterá a los tribunales ordinarios de la Ciudad Autónoma de Buenos Aires, sin perjuicio
+            de la jurisdicción que corresponda al usuario en su carácter de consumidor.</p>
+        </article>
+
+        <article class="legal-item">
+          <h2 data-i18n="tyc.s12.t">12. Contacto</h2>
+          <p data-i18n="tyc.s12.p1">Para consultas sobre estos términos, el usuario puede comunicarse con el Instituto
+            de la Visión:</p>
+          <ul>
+            <li data-i18n="tyc.s12.dir"><b>Dirección:</b> Marcelo Torcuato de Alvear 2261, CABA</li>
+            <li data-i18n="tyc.s12.tel"><b>Teléfono:</b> (011) 6091-2900</li>
+            <li data-i18n="tyc.s12.mail"><b>Correo electrónico:</b> <a
+                href="mailto:turnos@institutodelavision.com">turnos@institutodelavision.com</a></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div class="footer-top-l">
+        <img src="./imgs/logo_hyper_idv_white.png" alt="">
+        <p>Marcelo Torcuato de Alvear 2261, CABA</p>
+        <p data-i18n="footer.llamar">Llamar al 6091-2900</p>
+        <p data-i18n="footer.desc">Piso especializado en tecnología hiperbárica de alta calidad, ubicado en el centro de oftalmología con
+          atención permanente y
+          personalizada</p>
+        <div class="top-l-links">
+          <a href="https://www.instagram.com/institutodelavision/" target="_blank" rel="noopener noreferrer"><i
+              class="fa-brands fa-instagram"></i></a>
+          <a href="https://www.facebook.com/InstVision/?locale=es_LA" target="_blank" rel="noopener noreferrer"><i
+              class="fa-brands fa-facebook"></i></a>
+          <a href="https://wa.me/5491155722763" target="_blank" rel="noopener noreferrer"><i
+              class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-top-r">
+        <div class="footer-info">
+          <h3 data-i18n="footer.instituto">Instituto</h3>
+          <a href="index.html">
+            <p data-i18n="footer.home">Home</p>
+          </a>
+          <a href="index.html#sobre">
+            <p data-i18n="footer.sobre">Sobre</p>
+          </a>
+          <a href="https://institutodelavision.com/equipamiento/" target="_blank" rel="noopener noreferrer">
+            <p data-i18n="footer.equipamiento">Equipamiento</p>
+          </a>
+          <a href="https://institutodelavision.com/turno/" target="_blank" rel="noopener noreferrer">
+            <p data-i18n="footer.turnos">Turnos</p>
+          </a>
+        </div>
+        <div class="footer-info">
+          <h3 data-i18n="footer.recursos">Recursos</h3>
+          <a href="https://historiahoy.com.ar" target="_blank" rel="noopener noreferrer">
+            <p>Historia Hoy</p>
+          </a>
+          <a href="https://institutodelavision.com/blog/" target="_blank" rel="noopener noreferrer">
+            <p data-i18n="footer.blog">Blog Oftalmológico</p>
+          </a>
+        </div>
+        <div class="footer-info">
+          <h3 data-i18n="footer.ayuda">Ayuda</h3>
+          <a href="https://www.google.com/maps/place/Instituto+de+la+Visión/@-34.5966134,-58.4003117,19z/data=!4m6!3m5!1s0x95bcca96ebb8d9d5:0x510d2d60ba66ea22!8m2!3d-34.5966306!4d-58.3996527!16s%2Fg%2F11h7s4294h?entry=tts"
+            target="_blank" rel="noopener noreferrer">
+            <p data-i18n="footer.llegar">Cómo llegar?</p>
+          </a>
+          <a href="contact.html">
+            <p data-i18n="footer.contacto">Contacto</p>
+          </a>
+          <a href="https://institutodelavision.com/quejas-y-sugerencias/" target="_blank" rel="noopener noreferrer">
+            <p data-i18n="footer.quejas">Quejas y sugerencias</p>
+          </a>
+          <a href="terminos.html">
+            <p data-i18n="footer.terminos">Términos y privacidad</p>
+          </a>
+        </div>
+        <div class="footer-info">
+          <h3 data-i18n="footer.contacto">Contacto</h3>
+          <div class="info-number">
+            <i class="fa-solid fa-headset"></i>
+            <p>(011) 6091-2900</p>
+          </div>
+          <div class="info-number">
+            <i class="fa-brands fa-whatsapp"></i>
+            <p>(011) 5572-2763</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <a href="https://danielherrer.github.io/me/" target="_blank" rel="noopener noreferrer">
+        <p data-i18n="footer.dev">Desarrollado por Daniel
+          Herrera</p>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Widget flotante de WhatsApp -->
+  <div class="wa-widget" id="wa-widget">
+    <!-- Popup de chat -->
+    <div class="wa-popup" role="dialog" data-i18n-attr="aria-label:wa.dialogo" aria-label="Chat de WhatsApp" aria-hidden="true">
+      <div class="wa-popup-header">
+        <div class="wa-popup-brand">
+          <span class="wa-popup-avatar"><i class="fa-brands fa-whatsapp"></i></span>
+          <span>WhatsApp</span>
+        </div>
+        <button class="wa-popup-close" type="button" data-i18n-attr="aria-label:wa.cerrar" aria-label="Cerrar chat">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="wa-popup-body">
+        <div class="wa-bubble">
+          <p data-i18n="wa.hola">Hola 👋</p>
+          <p data-i18n="wa.ayuda">¿Cómo podemos ayudarte?</p>
+        </div>
+        <a class="wa-popup-cta"
+          data-i18n-attr="href:wa.url" href="https://wa.me/5491155722763?text=Hola%2C%20quiero%20consultar%20por%20la%20c%C3%A1mara%20hiperb%C3%A1rica"
+          target="_blank" rel="noopener noreferrer">
+          <span data-i18n="wa.abrir">Abrir chat</span> <i class="fa-solid fa-paper-plane"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- Botón flotante -->
+    <button class="wa-fab" type="button" data-i18n-attr="aria-label:wa.fab" aria-label="Abrir chat de WhatsApp" aria-expanded="false">
+      <i class="fa-brands fa-whatsapp"></i>
+    </button>
+  </div>
+
+  <!-- Scripts (defer = se ejecuta tras cargar el HTML) -->
+  <script src="i18n.js?v=5" defer></script>
+  <script src="script.js?v=8" defer></script>
+
+</body>
+
+</html>

@@ -5,10 +5,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+  <!-- Aplica el tema guardado antes de pintar (evita el parpadeo) -->
+  <script>
+    try { if (localStorage.getItem("tema") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}
+  </script>
+
   <!-- SEO básico -->
-  <title>Contacto · Hyper · Instituto de la Visión</title>
+  <title data-i18n="contacto.titulo">Contacto · Hyper · Instituto de la Visión</title>
   <meta name="description"
-    content="Contactá al piso hiperbárico del Instituto de la Visión: teléfono, WhatsApp, correo, ubicación en CABA, turnos y preguntas frecuentes.">
+    data-i18n-attr="content:contacto.desc" content="Contactá al piso hiperbárico del Instituto de la Visión: teléfono, WhatsApp, correo, ubicación en CABA, turnos y preguntas frecuentes.">
 
   <link rel="icon" href="./imgs/icon_hyper_idv.png" sizes="any">
   <!-- Favicon (RealFaviconGenerator) -->
@@ -24,13 +29,13 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Contacto · Hyper · Instituto de la Visión">
   <meta property="og:description"
-    content="Contactá al piso hiperbárico del Instituto de la Visión: teléfono, WhatsApp, correo, ubicación en CABA, turnos y preguntas frecuentes.">
+    data-i18n-attr="content:contacto.desc" content="Contactá al piso hiperbárico del Instituto de la Visión: teléfono, WhatsApp, correo, ubicación en CABA, turnos y preguntas frecuentes.">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Contacto · Hyper · Instituto de la Visión" />
   <meta name="twitter:description"
-    content="Contactá al piso hiperbárico del Instituto de la Visión: teléfono, WhatsApp, correo, ubicación en CABA, turnos y preguntas frecuentes." />
+    data-i18n-attr="content:contacto.desc" content="Contactá al piso hiperbárico del Instituto de la Visión: teléfono, WhatsApp, correo, ubicación en CABA, turnos y preguntas frecuentes." />
 
   <!-- Sitemap -->
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
@@ -48,8 +53,8 @@
     rel="stylesheet">
 
   <!-- Estilos -->
-  <link rel="stylesheet" href="styles.css?v=5">
-  <link rel="stylesheet" href="contact.css">
+  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="contact.css?v=3">
 </head>
 
 <body>
@@ -58,18 +63,62 @@
     <div class="ticker">
       <div class="ticker-track">
         <span class="ticker-item">
-          🧬 Servicio Exclusivo del IDV con profesionales de campo
-          &nbsp;•&nbsp
-          🕒 GUARDIA ACTIVA las 24 hs
+          <span data-i18n="ticker.servicio">🧬 Servicio Exclusivo del IDV con profesionales de campo</span>
+          &nbsp;•&nbsp;
+          <span data-i18n="ticker.guardia">🕒 GUARDIA ACTIVA las 24 hs</span>
           &nbsp;•&nbsp;
         </span>
       </div>
     </div>
 
-    <nav class="nav" aria-label="Navegación principal">
+    <nav class="nav" data-i18n-attr="aria-label:nav.label" aria-label="Navegación principal">
       <a href="index.html" class="nav-logo">
-        <img src="./imgs/logo_hyper_idv.png" alt="Logo del Instituto de la Visión">
+        <img class="logo-claro" src="./imgs/logo_hyper_idv.png" alt="Logo del Instituto de la Visión"
+          data-i18n-attr="alt:nav.logo">
+        <img class="logo-oscuro" src="./imgs/logo_hyper_idv_white.png" alt="Logo del Instituto de la Visión"
+          data-i18n-attr="alt:nav.logo">
       </a>
+
+      <!-- Preferencias: idioma + modo claro/oscuro -->
+      <div class="nav-prefs" role="group" aria-label="Idioma y tema" data-i18n-attr="aria-label:prefs.label">
+        <!-- Idioma: se ve solo la bandera actual; al tocarla se abre la lista -->
+        <div class="lang-picker">
+          <button class="lang-toggle" type="button" aria-haspopup="true" aria-expanded="false"
+            aria-controls="lang-menu" aria-label="Idioma: Español" title="Idioma: Español">
+            <img class="flag" src="./imgs/banderas/ar.svg" alt="" width="20" height="20">
+          </button>
+          <ul class="lang-menu" id="lang-menu" role="menu">
+            <li role="none">
+              <button class="lang-option" type="button" role="menuitemradio" aria-checked="true"
+                data-lang="es" lang="es" aria-label="Español">
+                <img class="flag" src="./imgs/banderas/ar.svg" alt="" width="20" height="20">
+                <span>ESP</span>
+                <i class="fa-solid fa-check" aria-hidden="true"></i>
+              </button>
+            </li>
+            <li role="none">
+              <button class="lang-option" type="button" role="menuitemradio" aria-checked="false"
+                data-lang="en" lang="en" aria-label="English">
+                <img class="flag" src="./imgs/banderas/us.svg" alt="" width="20" height="20">
+                <span>ENG</span>
+                <i class="fa-solid fa-check" aria-hidden="true"></i>
+              </button>
+            </li>
+            <li role="none">
+              <button class="lang-option" type="button" role="menuitemradio" aria-checked="false"
+                data-lang="pt" lang="pt" aria-label="Português">
+                <img class="flag" src="./imgs/banderas/br.svg" alt="" width="20" height="20">
+                <span>POR</span>
+                <i class="fa-solid fa-check" aria-hidden="true"></i>
+              </button>
+            </li>
+          </ul>
+        </div>
+        <button class="theme-btn" type="button" aria-pressed="false" aria-label="Modo oscuro" title="Modo oscuro"
+          data-i18n-attr="aria-label:tema.oscuro;title:tema.oscuro">
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+        </button>
+      </div>
 
       <!-- Botón hamburguesa (solo se ve en responsive) -->
       <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-menu">
@@ -81,11 +130,11 @@
       <!-- Menú (links + botón) -->
       <div class="nav-menu" id="nav-menu">
         <ul class="nav-links">
-          <li><a href="index.html">Inicio</a></li>
-          <li><a href="index.html#sobre">Sobre</a></li>
-          <li><a class="nav-activo" href="#contacto">Contacto</a></li>
+          <li><a href="index.html" data-i18n="nav.inicio">Inicio</a></li>
+          <li><a href="index.html#sobre" data-i18n="nav.sobre">Sobre</a></li>
+          <li><a class="nav-activo" href="#contacto" data-i18n="nav.contacto">Contacto</a></li>
         </ul>
-        <a class="nav-btn" href="https://institutodelavision.com" target="_blank" rel="noopener noreferrer">
+        <a class="nav-btn" data-i18n="nav.masinfo" href="https://institutodelavision.com" target="_blank" rel="noopener noreferrer">
           MÁS INFO
         </a>
       </div>
@@ -97,9 +146,9 @@
     <!-- ============ HERO CONTACTO ============ -->
     <section id="contacto">
       <div class="contact-hero">
-        <span class="eyebrow">Contacto</span>
-        <h1>Cómo nos podés contactar</h1>
-        <p>Encontrá varias formas de comunicarte con nosotros.</p>
+        <span class="eyebrow" data-i18n="nav.contacto">Contacto</span>
+        <h1 data-i18n="hero.h1">Cómo nos podés contactar</h1>
+        <p data-i18n="hero.p">Encontrá varias formas de comunicarte con nosotros.</p>
       </div>
     </section>
 
@@ -107,26 +156,26 @@
     <section class="medios" aria-labelledby="medios-h">
       <div class="wrap">
         <div class="sec-head">
-          <span class="eyebrow eyebrow--ink">Medios de comunicación</span>
-          <h2 id="medios-h">Estamos para ayudarte</h2>
-          <p>Elegí el canal que te resulte más cómodo. Te respondemos en el día.</p>
+          <span class="eyebrow eyebrow--ink" data-i18n="medios.eyebrow">Medios de comunicación</span>
+          <h2 id="medios-h" data-i18n="medios.h2">Estamos para ayudarte</h2>
+          <p data-i18n="medios.p">Elegí el canal que te resulte más cómodo. Te respondemos en el día.</p>
         </div>
 
         <div class="medios-panel">
           <span class="medios-sched">
             <i class="fa-regular fa-clock" aria-hidden="true"></i>
-            Lunes a Viernes de 9:00 a 18:00 hs.
+            <span data-i18n="medios.horario">Lunes a Viernes de 9:00 a 18:00 hs.</span>
           </span>
 
           <div class="medios-grid">
             <a class="medio-card" href="tel:+541160912900">
               <span class="medio-chip"><i class="fa-solid fa-headset" aria-hidden="true"></i></span>
-              <span class="label">Telefónicamente</span>
+              <span class="label" data-i18n="medios.tel">Telefónicamente</span>
               <span class="value">(011) 6091-2900</span>
             </a>
 
             <a class="medio-card"
-              href="https://wa.me/5491155722763?text=Hola%2C%20quiero%20consultar%20por%20la%20c%C3%A1mara%20hiperb%C3%A1rica"
+              data-i18n-attr="href:wa.url" href="https://wa.me/5491155722763?text=Hola%2C%20quiero%20consultar%20por%20la%20c%C3%A1mara%20hiperb%C3%A1rica"
               target="_blank" rel="noopener noreferrer">
               <span class="medio-chip"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></span>
               <span class="label">WhatsApp</span>
@@ -135,7 +184,7 @@
 
             <a class="medio-card" href="mailto:turnos@institutodelavision.com">
               <span class="medio-chip"><i class="fa-solid fa-envelope" aria-hidden="true"></i></span>
-              <span class="label">Correo electrónico</span>
+              <span class="label" data-i18n="medios.mail">Correo electrónico</span>
               <span class="value">turnos@institutodelavision.com</span>
             </a>
           </div>
@@ -155,16 +204,16 @@
             href="https://www.google.com/maps/place/Instituto+de+la+Visión/@-34.5966134,-58.4003117,19z/data=!4m6!3m5!1s0x95bcca96ebb8d9d5:0x510d2d60ba66ea22!8m2!3d-34.5966306!4d-58.3996527!16s%2Fg%2F11h7s4294h?entry=tts"
             target="_blank" rel="noopener noreferrer">
             <i class="fa-solid fa-diamond-turn-right" aria-hidden="true"></i>
-            Cómo llegar
+            <span data-i18n="ubic.llegar">Cómo llegar</span>
           </a>
         </div>
 
         <div class="mapa-frame">
           <div class="ig-loader">
             <div class="ig-spinner"></div>
-            <span>Cargando mapa…</span>
+            <span data-i18n="mapa.cargando">Cargando mapa…</span>
           </div>
-          <iframe title="Mapa: Marcelo Torcuato de Alvear 2261, CABA"
+          <iframe data-i18n-attr="title:mapa.titulo" title="Mapa: Marcelo Torcuato de Alvear 2261, CABA"
             src="https://maps.google.com/maps?q=Marcelo%20Torcuato%20de%20Alvear%202261%2C%20CABA&t=&z=16&ie=UTF8&iwloc=&output=embed"
             loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
@@ -175,16 +224,16 @@
     <section class="turnos-band" aria-labelledby="turnos-h">
       <div class="wrap turnos-inner">
         <div class="turnos-text">
-          <span class="eyebrow">Turnos</span>
-          <h2 id="turnos-h">Agendá tu turno</h2>
-          <p>Reservá tu sesión en el piso hiperbárico del Instituto de la Visión con atención permanente y
+          <span class="eyebrow" data-i18n="footer.turnos">Turnos</span>
+          <h2 id="turnos-h" data-i18n="turnos.h2">Agendá tu turno</h2>
+          <p data-i18n="turnos.p">Reservá tu sesión en el piso hiperbárico del Instituto de la Visión con atención permanente y
             personalizada.</p>
-          <a class="btn-main" href="https://institutodelavision.com/turno/" target="_blank" rel="noopener noreferrer">
+          <a class="btn-main" data-i18n="turnos.btn" href="https://institutodelavision.com/turno/" target="_blank" rel="noopener noreferrer">
             Solicitar turno
           </a>
         </div>
         <div class="turnos-img">
-          <img src="./imgs/contact_0.png" alt="Mujer queriendo reservar un turno">
+          <img src="./imgs/contact_0.png" data-i18n-attr="alt:turnos.img" alt="Mujer queriendo reservar un turno">
         </div>
       </div>
     </section>
@@ -194,23 +243,23 @@
       <div class="wrap">
         <div class="sec-head">
           <span class="eyebrow eyebrow--ink">FAQ</span>
-          <h2 id="faq-h">Preguntas frecuentes</h2>
+          <h2 id="faq-h" data-i18n="faq.h2">Preguntas frecuentes</h2>
         </div>
 
         <div class="faq-list">
           <div class="faq-item">
             <h3>
               <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-1">
-                <span>¿Cómo saco un turno?</span>
+                <span data-i18n="faq.q1">¿Cómo saco un turno?</span>
                 <span class="ico" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
               </button>
             </h3>
-            <div class="faq-a" id="faq-a-1" role="region" aria-label="¿Cómo saco un turno?">
+            <div class="faq-a" id="faq-a-1" role="region" data-i18n-attr="aria-label:faq.q1" aria-label="¿Cómo saco un turno?">
               <div class="faq-a-inner">
-                <p>Se pueden sacar turnos ya sea comunicándote
+                <p data-i18n="faq.a1">Se pueden sacar turnos ya sea comunicándote
                   telefónicamente al (011) 6091-2900 de lunes a viernes de 9:00 a 18:00 hs, por WhatsApp al
                   11-5572-2763, o rellenando el formulario en la sección.</p>
-                <a class="btn-outline" href="https://institutodelavision.com/turno/" target="_blank"
+                <a class="btn-outline" data-i18n="faq.b1" href="https://institutodelavision.com/turno/" target="_blank"
                   rel="noopener noreferrer">Sacar Turno</a>
               </div>
             </div>
@@ -219,15 +268,15 @@
           <div class="faq-item">
             <h3>
               <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-2">
-                <span>Obras sociales que atendemos</span>
+                <span data-i18n="faq.q2">Obras sociales que atendemos</span>
                 <span class="ico" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
               </button>
             </h3>
-            <div class="faq-a" id="faq-a-2" role="region" aria-label="Obras sociales que atendemos">
+            <div class="faq-a" id="faq-a-2" role="region" data-i18n-attr="aria-label:faq.q2" aria-label="Obras sociales que atendemos">
               <div class="faq-a-inner">
-                <p>Trabajamos con más de 40 obras sociales y prepagas. Podés ver el listado completo en la
+                <p data-i18n="faq.a2">Trabajamos con más de 40 obras sociales y prepagas. Podés ver el listado completo en la
                   sección de coberturas.</p>
-                <a class="btn-outline" href="https://institutodelavision.com/obras-sociales/" target="_blank"
+                <a class="btn-outline" data-i18n="faq.b2" href="https://institutodelavision.com/obras-sociales/" target="_blank"
                   rel="noopener noreferrer">Coberturas Médicas</a>
               </div>
             </div>
@@ -236,13 +285,13 @@
           <div class="faq-item">
             <h3>
               <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a-3">
-                <span>Documentación para atenderse</span>
+                <span data-i18n="faq.q3">Documentación para atenderse</span>
                 <span class="ico" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
               </button>
             </h3>
-            <div class="faq-a" id="faq-a-3" role="region" aria-label="Documentación para atenderse">
+            <div class="faq-a" id="faq-a-3" role="region" data-i18n-attr="aria-label:faq.q3" aria-label="Documentación para atenderse">
               <div class="faq-a-inner">
-                <p>Para tu atención, presentá tu DNI, la credencial vigente de tu obra social o prepaga y, si
+                <p data-i18n="faq.a3">Para tu atención, presentá tu DNI, la credencial vigente de tu obra social o prepaga y, si
                   tu cobertura lo requiere, la orden o derivación médica correspondiente.</p>
               </div>
             </div>
@@ -258,8 +307,8 @@
       <div class="footer-top-l">
         <img src="./imgs/logo_hyper_idv_white.png" alt="">
         <p>Marcelo Torcuato de Alvear 2261, CABA</p>
-        <p>Llamar al 6091-2900</p>
-        <p>Piso especializado en tecnología hiperbárica de alta calidad, ubicado en el centro de oftalmología con
+        <p data-i18n="footer.llamar">Llamar al 6091-2900</p>
+        <p data-i18n="footer.desc">Piso especializado en tecnología hiperbárica de alta calidad, ubicado en el centro de oftalmología con
           atención permanente y
           personalizada</p>
         <div class="top-l-links">
@@ -273,47 +322,47 @@
       </div>
       <div class="footer-top-r">
         <div class="footer-info">
-          <h3>Instituto</h3>
+          <h3 data-i18n="footer.instituto">Instituto</h3>
           <a href="index.html">
-            <p>Home</p>
+            <p data-i18n="footer.home">Home</p>
           </a>
           <a href="index.html#sobre">
-            <p>Sobre</p>
+            <p data-i18n="footer.sobre">Sobre</p>
           </a>
           <a href="https://institutodelavision.com/equipamiento/" target="_blank" rel="noopener noreferrer">
-            <p>Equipamiento</p>
+            <p data-i18n="footer.equipamiento">Equipamiento</p>
           </a>
           <a href="https://institutodelavision.com/turno/" target="_blank" rel="noopener noreferrer">
-            <p>Turnos</p>
+            <p data-i18n="footer.turnos">Turnos</p>
           </a>
         </div>
         <div class="footer-info">
-          <h3>Recursos</h3>
+          <h3 data-i18n="footer.recursos">Recursos</h3>
           <a href="https://historiahoy.com.ar" target="_blank" rel="noopener noreferrer">
             <p>Historia Hoy</p>
           </a>
           <a href="https://institutodelavision.com/blog/" target="_blank" rel="noopener noreferrer">
-            <p>Blog Oftalmológico</p>
+            <p data-i18n="footer.blog">Blog Oftalmológico</p>
           </a>
         </div>
         <div class="footer-info">
-          <h3>Ayuda</h3>
+          <h3 data-i18n="footer.ayuda">Ayuda</h3>
           <a href="https://www.google.com/maps/place/Instituto+de+la+Visión/@-34.5966134,-58.4003117,19z/data=!4m6!3m5!1s0x95bcca96ebb8d9d5:0x510d2d60ba66ea22!8m2!3d-34.5966306!4d-58.3996527!16s%2Fg%2F11h7s4294h?entry=tts"
             target="_blank" rel="noopener noreferrer">
-            <p>Cómo llegar?</p>
+            <p data-i18n="footer.llegar">Cómo llegar?</p>
           </a>
-          <a href="https://institutodelavision.com/contacto/" target="_blank" rel="noopener noreferrer">
-            <p>Contacto</p>
+          <a href="contact.html">
+            <p data-i18n="footer.contacto">Contacto</p>
           </a>
           <a href="https://institutodelavision.com/quejas-y-sugerencias/" target="_blank" rel="noopener noreferrer">
-            <p>Quejas y sugerencias</p>
+            <p data-i18n="footer.quejas">Quejas y sugerencias</p>
           </a>
-          <a href="https://institutodelavision.com/politica-de-privacidad/" target="_blank" rel="noopener noreferrer">
-            <p>Politicas de privacidad</p>
+          <a href="terminos.html">
+            <p data-i18n="footer.terminos">Términos y privacidad</p>
           </a>
         </div>
         <div class="footer-info">
-          <h3>Contacto</h3>
+          <h3 data-i18n="footer.contacto">Contacto</h3>
           <div class="info-number">
             <i class="fa-solid fa-headset"></i>
             <p>(011) 6091-2900</p>
@@ -327,7 +376,7 @@
     </div>
     <div class="footer-bottom">
       <a href="https://danielherrer.github.io/me/" target="_blank" rel="noopener noreferrer">
-        <p>Desarrollado por Daniel
+        <p data-i18n="footer.dev">Desarrollado por Daniel
           Herrera</p>
       </a>
     </div>
@@ -336,37 +385,38 @@
   <!-- Widget flotante de WhatsApp -->
   <div class="wa-widget" id="wa-widget">
     <!-- Popup de chat -->
-    <div class="wa-popup" role="dialog" aria-label="Chat de WhatsApp" aria-hidden="true">
+    <div class="wa-popup" role="dialog" data-i18n-attr="aria-label:wa.dialogo" aria-label="Chat de WhatsApp" aria-hidden="true">
       <div class="wa-popup-header">
         <div class="wa-popup-brand">
           <span class="wa-popup-avatar"><i class="fa-brands fa-whatsapp"></i></span>
           <span>WhatsApp</span>
         </div>
-        <button class="wa-popup-close" type="button" aria-label="Cerrar chat">
+        <button class="wa-popup-close" type="button" data-i18n-attr="aria-label:wa.cerrar" aria-label="Cerrar chat">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
       <div class="wa-popup-body">
         <div class="wa-bubble">
-          <p>Hola 👋</p>
-          <p>¿Cómo podemos ayudarte?</p>
+          <p data-i18n="wa.hola">Hola 👋</p>
+          <p data-i18n="wa.ayuda">¿Cómo podemos ayudarte?</p>
         </div>
         <a class="wa-popup-cta"
-          href="https://wa.me/5491155722763?text=Hola%2C%20quiero%20consultar%20por%20la%20c%C3%A1mara%20hiperb%C3%A1rica"
+          data-i18n-attr="href:wa.url" href="https://wa.me/5491155722763?text=Hola%2C%20quiero%20consultar%20por%20la%20c%C3%A1mara%20hiperb%C3%A1rica"
           target="_blank" rel="noopener noreferrer">
-          Abrir chat <i class="fa-solid fa-paper-plane"></i>
+          <span data-i18n="wa.abrir">Abrir chat</span> <i class="fa-solid fa-paper-plane"></i>
         </a>
       </div>
     </div>
 
     <!-- Botón flotante -->
-    <button class="wa-fab" type="button" aria-label="Abrir chat de WhatsApp" aria-expanded="false">
+    <button class="wa-fab" type="button" data-i18n-attr="aria-label:wa.fab" aria-label="Abrir chat de WhatsApp" aria-expanded="false">
       <i class="fa-brands fa-whatsapp"></i>
     </button>
   </div>
 
   <!-- Scripts (defer = se ejecuta tras cargar el HTML) -->
-  <script src="script.js?v=5" defer></script>
+  <script src="i18n.js?v=5" defer></script>
+  <script src="script.js?v=8" defer></script>
 
 </body>
 

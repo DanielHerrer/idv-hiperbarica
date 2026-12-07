@@ -4,11 +4,15 @@
      1. Navegación mobile (hamburguesa)
      2. Reels (reproducción automática en pantalla)
      3. Ticker de novedades
+     5. Preferencias: idioma y modo claro/oscuro
    ============================================================ */
 
 document.addEventListener("DOMContentLoaded", () => {
   console.log("Web cargada ✅");
 
+  // Primero el idioma: el ticker y el nav copian/usan los textos ya traducidos
+  initIdioma();
+  initTema();
   initNav();
   initReels();
   initMapaLoader();
@@ -125,8 +129,14 @@ function initNav() {
   const setEstado = (abierto) => {
     nav.classList.toggle("abierto", abierto);
     toggle.setAttribute("aria-expanded", String(abierto));
-    toggle.setAttribute("aria-label", abierto ? "Cerrar menú" : "Abrir menú");
+    toggle.setAttribute("aria-label", t(abierto ? "nav.cerrar" : "nav.abrir"));
   };
+
+  // Al cambiar de idioma, actualizo la etiqueta del botón
+  document.addEventListener("idioma:cambio", () =>
+    setEstado(nav.classList.contains("abierto"))
+  );
+  setEstado(false);
 
   // Abrir / cerrar con el botón
   toggle.addEventListener("click", () =>
@@ -225,7 +235,7 @@ function initTicker(ticker, speed = 70) {
   const track = ticker.querySelector(".ticker-track");
   if (!track) return;
 
-  const contenido = track.innerHTML; // patrón que se repite
+  let contenido = track.innerHTML; // patrón que se repite
   let rafId = null;
   let paused = false;
 
@@ -282,6 +292,13 @@ function initTicker(ticker, speed = 70) {
     paused = document.hidden;
   });
 
+  // Al cambiar de idioma los grupos ya vienen traducidos: tomo el primero
+  // como nuevo patrón y re-mido (el texto cambia de largo)
+  document.addEventListener("idioma:cambio", () => {
+    if (track.firstElementChild) contenido = track.firstElementChild.innerHTML;
+    setup();
+  });
+
   // Re-mide si cambia el tamaño de la ventana (con debounce)
   let resizeTimer;
   window.addEventListener("resize", () => {
@@ -295,4 +312,165 @@ function initTicker(ticker, speed = 70) {
   } else {
     setup();
   }
+}
+
+/* ------------------------------------------------------------
+   5. Preferencias: idioma y modo claro/oscuro
+   Se guardan en el navegador del visitante. Si el navegador no
+   deja guardar (modo privado, etc.) la web funciona igual.
+   ------------------------------------------------------------ */
+const IDIOMAS = ["es", "en", "pt"];
+
+// Textos originales en español, leídos del propio HTML (clave -> texto)
+const textosOriginales = {};
+
+const leerPref = (clave) => {
+  try {
+    return localStorage.getItem(clave);
+  } catch {
+    return null;
+  }
+};
+
+const guardarPref = (clave, valor) => {
+  try {
+    localStorage.setItem(clave, valor);
+  } catch {
+    /* sin almacenamiento: la preferencia dura hasta recargar */
+  }
+};
+
+// Devuelve el texto de una clave en el idioma actual (o el original en español)
+function t(clave) {
+  // i18n.js define TRADUCCIONES; si no cargó, quedan los textos en español
+  const dics = typeof TRADUCCIONES !== "undefined" ? TRADUCCIONES : {};
+  const idioma = document.documentElement.lang;
+  return dics[idioma]?.[clave] ?? dics.es?.[clave] ?? textosOriginales[clave] ?? clave;
+}
+
+function aplicarIdioma(idioma) {
+  document.documentElement.lang = idioma;
+
+  // Textos: data-i18n="clave"
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const clave = el.dataset.i18n;
+    if (!(clave in textosOriginales)) textosOriginales[clave] = el.innerHTML;
+    el.innerHTML = t(clave);
+  });
+
+  // Atributos: data-i18n-attr="alt:clave;title:otra-clave"
+  document.querySelectorAll("[data-i18n-attr]").forEach((el) => {
+    el.dataset.i18nAttr.split(";").forEach((par) => {
+      const [attr, clave] = par.split(":").map((s) => s.trim());
+      if (!(clave in textosOriginales)) textosOriginales[clave] = el.getAttribute(attr);
+      el.setAttribute(attr, t(clave));
+    });
+  });
+
+  // Selector: marca la opción elegida y pone su bandera en el botón
+  const actual = document.querySelector(`.lang-option[data-lang="${idioma}"]`);
+  document.querySelectorAll(".lang-option").forEach((op) =>
+    op.setAttribute("aria-checked", String(op === actual))
+  );
+  const toggle = document.querySelector(".lang-toggle");
+  if (toggle && actual) {
+    const bandera = toggle.querySelector(".flag");
+    if (bandera) bandera.src = actual.querySelector(".flag").src;
+    const etiqueta = `${t("prefs.idioma")}: ${actual.getAttribute("aria-label")}`;
+    toggle.setAttribute("aria-label", etiqueta);
+    toggle.setAttribute("title", etiqueta);
+  }
+
+  document.dispatchEvent(new CustomEvent("idioma:cambio"));
+}
+
+function initIdioma() {
+  const guardado = leerPref("idioma");
+  aplicarIdioma(IDIOMAS.includes(guardado) ? guardado : "es");
+
+  const picker = document.querySelector(".lang-picker");
+  const toggle = picker?.querySelector(".lang-toggle");
+  if (!picker || !toggle) return;
+
+  const opciones = [...picker.querySelectorAll(".lang-option")];
+
+  const setAbierto = (abierto, enfocarOpcion = false) => {
+    picker.classList.toggle("abierto", abierto);
+    toggle.setAttribute("aria-expanded", String(abierto));
+    if (abierto && enfocarOpcion) {
+      const marcada = opciones.find((op) => op.getAttribute("aria-checked") === "true");
+      (marcada ?? opciones[0])?.focus();
+    }
+  };
+
+  const cerrarYVolver = () => {
+    setAbierto(false);
+    toggle.focus();
+  };
+
+  toggle.addEventListener("click", () =>
+    setAbierto(!picker.classList.contains("abierto"), true)
+  );
+
+  // Flecha abajo sobre la bandera también abre la lista
+  toggle.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setAbierto(true, true);
+    }
+  });
+
+  opciones.forEach((op, i) => {
+    op.addEventListener("click", () => {
+      const idioma = op.dataset.lang;
+      if (idioma !== document.documentElement.lang) {
+        guardarPref("idioma", idioma);
+        aplicarIdioma(idioma);
+      }
+      cerrarYVolver();
+    });
+
+    // Navegación con teclado dentro de la lista
+    op.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        const paso = e.key === "ArrowDown" ? 1 : -1;
+        opciones[(i + paso + opciones.length) % opciones.length].focus();
+      } else if (e.key === "Escape") {
+        cerrarYVolver();
+      } else if (e.key === "Tab") {
+        setAbierto(false);
+      }
+    });
+  });
+
+  // Cerrar al tocar fuera del selector
+  document.addEventListener("click", (e) => {
+    if (!picker.contains(e.target)) setAbierto(false);
+  });
+}
+
+function initTema() {
+  const btn = document.querySelector(".theme-btn");
+  if (!btn) return;
+
+  const raiz = document.documentElement;
+  const icono = btn.querySelector("i");
+
+  // El tema guardado ya lo aplicó el script del <head>; acá solo sincronizo el botón
+  const actualizarBoton = () => {
+    const oscuro = raiz.dataset.theme === "dark";
+    btn.setAttribute("aria-pressed", String(oscuro));
+    if (icono) icono.className = `fa-solid ${oscuro ? "fa-sun" : "fa-moon"}`;
+  };
+
+  btn.addEventListener("click", () => {
+    const oscuro = raiz.dataset.theme !== "dark";
+    if (oscuro) raiz.dataset.theme = "dark";
+    else delete raiz.dataset.theme;
+    guardarPref("tema", oscuro ? "dark" : "light");
+    actualizarBoton();
+  });
+
+  actualizarBoton();
 }
