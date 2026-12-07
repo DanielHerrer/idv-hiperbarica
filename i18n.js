@@ -88,8 +88,8 @@ const TRADUCCIONES = {
       "Protocols adapted to today's pace of life. Efficient sessions that support your recovery and well-being without interrupting your day.",
 
     "reel.link": "View on Instagram",
-    "reel.v1": "Video of Hyper's hyperbaric chamber",
-    "reel.v2": "Hyper video, Instituto de la Visión",
+    "reel.v1": "Video of the Hyper IDV hyperbaric chamber",
+    "reel.v2": "Hyper IDV video, Instituto de la Visión",
 
     "info.urgencia": "24/7 emergency service",
     "info.telefono": "Phone support<br>Monday to Friday",
@@ -129,7 +129,7 @@ const TRADUCCIONES = {
       "Open hyperbaric chamber, ready for a session",
 
     /* --- Contacto --- */
-    "contacto.titulo": "Contact · Hyper · Instituto de la Visión",
+    "contacto.titulo": "Contact · Hyper IDV · Instituto de la Visión",
     "contacto.desc":
       "Contact the hyperbaric floor at Instituto de la Visión: phone, WhatsApp, email, location in CABA, appointments and FAQs.",
     "hero.h1": "How to reach us",
@@ -163,7 +163,7 @@ const TRADUCCIONES = {
       "For your visit, bring your ID (DNI), your current health insurance or prepaid plan card and, if your coverage requires it, the corresponding medical order or referral.",
 
     /* --- Términos y condiciones --- */
-    "tyc.titulo": "Terms and Privacy · Hyper · Instituto de la Visión",
+    "tyc.titulo": "Terms and Privacy · Hyper IDV · Instituto de la Visión",
     "tyc.desc":
       "Terms of use and privacy for Hyper IDV, the informational site for the hyperbaric service of Instituto de la Visión in Buenos Aires.",
     "tyc.eyebrow": "Legal",
@@ -299,8 +299,8 @@ const TRADUCCIONES = {
       "Protocolos adaptados ao ritmo de vida atual. Sessões eficientes para acompanhar sua recuperação e bem-estar sem interromper o seu dia.",
 
     "reel.link": "Ver no Instagram",
-    "reel.v1": "Vídeo da câmara hiperbárica da Hyper",
-    "reel.v2": "Vídeo da Hyper, Instituto de la Visión",
+    "reel.v1": "Vídeo da câmara hiperbárica da Hyper IDV",
+    "reel.v2": "Vídeo da Hyper IDV, Instituto de la Visión",
 
     "info.urgencia": "Serviço de urgência permanente",
     "info.telefono": "Atendimento telefônico<br>Segunda a sexta",
@@ -340,7 +340,7 @@ const TRADUCCIONES = {
       "Câmara hiperbárica aberta, pronta para uma sessão",
 
     /* --- Contacto --- */
-    "contacto.titulo": "Contato · Hyper · Instituto de la Visión",
+    "contacto.titulo": "Contato · Hyper IDV · Instituto de la Visión",
     "contacto.desc":
       "Entre em contato com o andar hiperbárico do Instituto de la Visión: telefone, WhatsApp, e-mail, localização em CABA, agendamentos e perguntas frequentes.",
     "hero.h1": "Como entrar em contato",
@@ -374,7 +374,7 @@ const TRADUCCIONES = {
       "Para o seu atendimento, apresente seu documento de identidade (DNI), a carteirinha vigente do seu convênio ou plano de saúde e, se a sua cobertura exigir, o pedido ou encaminhamento médico correspondente.",
 
     /* --- Términos y condiciones --- */
-    "tyc.titulo": "Termos e privacidade · Hyper · Instituto de la Visión",
+    "tyc.titulo": "Termos e privacidade · Hyper IDV · Instituto de la Visión",
     "tyc.desc":
       "Termos de uso e privacidade do Hyper IDV, o site informativo do serviço hiperbárico do Instituto de la Visión em Buenos Aires.",
     "tyc.eyebrow": "Legal",
