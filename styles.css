@@ -676,19 +676,23 @@ section {
   object-fit: cover;
 }
 
-/* Instrumentos flotantes (lectura tipo monitor) */
-.img-tag1,
-.img-tag2 {
+/* Instrumentos flotantes (lectura tipo monitor médico) */
+.hud {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 1rem;
+  gap: 0.75rem;
   position: absolute;
-  background-color: rgba(10, 27, 46, 0.86);
-  backdrop-filter: blur(6px);
-  border: 1px solid var(--line-dark);
-  border-radius: 12px;
-  padding: 10px 15px;
+  z-index: 1;
+  padding: 10px 16px 10px 10px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(10, 27, 46, 0.82), rgba(20, 52, 84, 0.72));
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+          backdrop-filter: blur(10px) saturate(140%);
+  border: 1px solid rgba(125, 227, 255, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 12px 30px -12px rgba(0, 0, 0, 0.6),
+    0 0 22px -8px rgba(56, 189, 248, 0.35);
 }
 
 .img-tag1 {
@@ -713,32 +717,157 @@ section {
   50% { transform: translateY(6px); }
 }
 
-.icon-tag1,
-.icon-tag2 {
-  font-size: 1.4rem;
+/* Ícono dentro de un círculo con brillo */
+.hud-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 1.05rem;
   color: var(--oxygen);
+  background: radial-gradient(circle at 35% 30%, rgba(53, 224, 196, 0.28), rgba(53, 224, 196, 0.08));
+  border: 1px solid rgba(53, 224, 196, 0.4);
+  box-shadow: 0 0 14px rgba(53, 224, 196, 0.25);
 }
 
-.info-tag1,
-.info-tag2 {
+.hud-icon--late i {
+  animation: latido 1.6s ease-in-out infinite;
+}
+
+@keyframes latido {
+  0%, 40%, 100% { transform: scale(1); }
+  10% { transform: scale(1.2); }
+  20% { transform: scale(1); }
+  30% { transform: scale(1.12); }
+}
+
+.hud-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hud-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   font-size: 0.62rem;
-  line-height: 1.1rem;
-  letter-spacing: 0.08em;
+  line-height: 1;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--text-on-dark);
+  color: var(--text-on-dark-soft);
 }
 
-.b-info-tag1,
-.b-info-tag2 {
+/* Punto "en vivo" */
+.hud-live {
+  position: relative;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--oxygen);
+}
+
+.hud-live::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--oxygen);
+  animation: hud-ping 1.6s ease-out infinite;
+}
+
+@keyframes hud-ping {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(3); opacity: 0; }
+}
+
+.hud-fila {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hud-valor {
   font-family: var(--font-mono);
-  font-size: 1.1rem;
+  font-size: 1.25rem;
   font-weight: 600;
-  letter-spacing: 0;
+  line-height: 1.2;
   color: var(--oxygen);
+  text-shadow: 0 0 12px rgba(53, 224, 196, 0.45);
 }
 
-.b-info-tag2 {
+.hud-valor--texto {
   font-size: 1rem;
+  color: var(--text-on-dark);
+  text-shadow: none;
+}
+
+/* Electrocardiograma que se dibuja en loop */
+.hud-ecg {
+  width: 56px;
+  height: 18px;
+  overflow: visible;
+}
+
+.hud-ecg polyline {
+  fill: none;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hud-ecg-base {
+  stroke: rgba(53, 224, 196, 0.2);
+}
+
+.hud-ecg-traza {
+  stroke: #7DE3FF;
+  stroke-dasharray: 28 72;
+  stroke-dashoffset: 100;
+  filter: drop-shadow(0 0 3px rgba(125, 227, 255, 0.9));
+  animation: ecg 1.6s linear infinite;
+}
+
+@keyframes ecg {
+  to { stroke-dashoffset: 0; }
+}
+
+/* Barra de carga llena con destello */
+.hud-barra {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 96px;
+  height: 4px;
+  margin-top: 4px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: rgba(53, 224, 196, 0.15);
+}
+
+.hud-barra span {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--marine), #38BDF8, var(--oxygen));
+}
+
+.hud-barra::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+  transform: translateX(-120%);
+  animation: destello 2.8s ease-in-out infinite;
+}
+
+@keyframes destello {
+  0% { transform: translateX(-120%); }
+  60%, 100% { transform: translateX(300%); }
 }
 
 /* ============================ VITALITY ============================ */
@@ -1341,22 +1470,75 @@ section {
     transparent 285deg 320deg,
     var(--oxygen) 320deg 360deg
   );
-  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 8px), #000 calc(100% - 8px));
-          mask: radial-gradient(farthest-side, transparent calc(100% - 8px), #000 calc(100% - 8px));
-  animation: spin-peak 3.5s cubic-bezier(0.9, 0.1, 0.35, 0.9) infinite;
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 4px));
+          mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 4px));
+  opacity: 0.55;
+  animation: spin-peak 14s linear infinite;
 }
 
 @keyframes spin-peak {
   to { transform: rotate(360deg); }
 }
 
-.tag-performance span {
+/* Indicador de progreso (se llena al entrar en pantalla, ver initGauge) */
+.tag-performance .gauge {
+  position: absolute;
+  inset: 5px;
+  width: calc(100% - 10px);
+  height: calc(100% - 10px);
+  transform: rotate(-90deg);
+  overflow: visible;
+}
+
+.gauge-track,
+.gauge-fill {
+  fill: none;
+  stroke-width: 6;
+}
+
+.gauge-track {
+  stroke: rgba(53, 224, 196, 0.12);
+}
+
+.gauge-fill {
+  stroke: url(#gauge-grad);
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+  filter: drop-shadow(0 0 4px rgba(56, 189, 248, 0.7));
+  transition: stroke-dashoffset 1.8s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+/* Con JS: arranca vacío y se llena al hacerse visible */
+.tag-performance.gauge-armado .gauge-fill {
+  stroke-dashoffset: 100;
+}
+
+.tag-performance.gauge-armado.gauge-lleno .gauge-fill {
+  stroke-dashoffset: 0;
+}
+
+/* Al completarse: brillo que "respira" */
+.tag-performance.gauge-completo {
+  animation: gauge-respira 3.2s ease-in-out infinite;
+}
+
+@keyframes gauge-respira {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(53, 224, 196, 0), 0 0 18px rgba(56, 189, 248, 0.15); }
+  50%      { box-shadow: 0 0 0 6px rgba(53, 224, 196, 0.08), 0 0 34px rgba(56, 189, 248, 0.4); }
+}
+
+.tag-performance .gauge-valor {
+  position: relative;
   font-size: 33px;
   margin-bottom: -6px;
   color: var(--oxygen);
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 14px rgba(53, 224, 196, 0.45);
 }
 
 .tag-performance p {
+  position: relative;
   font-size: 11px;
   letter-spacing: 0.08em;
   color: var(--text-on-dark);
@@ -1767,29 +1949,48 @@ section {
     width: 350px;
   }
 
-  .img-tag1,
-  .img-tag2 {
+  .hud {
     gap: 0.5rem;
-    padding: 5px 10px;
+    padding: 6px 10px 6px 6px;
+    border-radius: 12px;
   }
 
-  .icon-tag1,
-  .icon-tag2 {
+  .img-tag1 {
+    bottom: 10px;
+    right: 10px;
+  }
+
+  .img-tag2 {
+    top: 10px;
+    left: 10px;
+  }
+
+  .hud-icon {
+    width: 28px;
+    height: 28px;
+    font-size: 0.8rem;
+  }
+
+  .hud-label {
+    font-size: 0.5rem;
+  }
+
+  .hud-valor {
     font-size: 1rem;
   }
 
-  .info-tag1,
-  .info-tag2 {
-    font-size: 0.5rem;
-    line-height: 0.8rem;
+  .hud-valor--texto {
+    font-size: 0.8rem;
   }
 
-  .b-info-tag1 {
-    font-size: 1.1rem;
+  .hud-ecg {
+    width: 40px;
+    height: 14px;
   }
 
-  .b-info-tag2 {
-    font-size: 0.9rem;
+  .hud-barra {
+    min-width: 70px;
+    height: 3px;
   }
 
   /* --- Vitality --- */

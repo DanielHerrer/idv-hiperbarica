@@ -18,6 +18,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initMapaLoader();
   initWhatsApp();
   initReveal();
+  initGauge();
   initFaq();
   document.querySelectorAll(".ticker").forEach((t) => initTicker(t));
 });
@@ -115,6 +116,52 @@ function initReveal() {
   elementos.forEach((el) => {
     el.classList.add("reveal");
     obs.observe(el);
+  });
+}
+
+/* ------------------------------------------------------------
+   0b. Indicador "100% Rendimiento"
+   Al entrar en pantalla el anillo se llena y el número cuenta
+   de 0 a 100 con la misma curva. Sin JS o con movimiento
+   reducido se ve directamente lleno.
+   ------------------------------------------------------------ */
+function initGauge() {
+  const sinMovimiento = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+  if (sinMovimiento || !("IntersectionObserver" in window)) return;
+
+  const DURACION = 1800; // igual a la transition de .gauge-fill
+  const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+
+  document.querySelectorAll("[data-gauge]").forEach((gauge) => {
+    const num = gauge.querySelector(".gauge-num");
+    const final = parseInt(num.textContent, 10) || 100;
+
+    gauge.classList.add("gauge-armado");
+    num.textContent = "0";
+
+    const obs = new IntersectionObserver(
+      (entradas) => {
+        if (!entradas[0].isIntersecting) return;
+        obs.disconnect();
+
+        // Un frame de margen para que el navegador pinte el estado vacío
+        requestAnimationFrame(() => {
+          gauge.classList.add("gauge-lleno");
+          const inicio = performance.now();
+          const paso = (ahora) => {
+            const t = Math.min((ahora - inicio) / DURACION, 1);
+            num.textContent = Math.round(easeOutCubic(t) * final);
+            if (t < 1) requestAnimationFrame(paso);
+            else gauge.classList.add("gauge-completo");
+          };
+          requestAnimationFrame(paso);
+        });
+      },
+      { threshold: 0.6 }
+    );
+    obs.observe(gauge);
   });
 }
 
