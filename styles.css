@@ -18,6 +18,9 @@
 
 html {
   scroll-behavior: smooth;
+  /* Evita que Chrome/Android agrande textos por su cuenta */
+  -webkit-text-size-adjust: 100%;
+          text-size-adjust: 100%;
 }
 
 body {
@@ -1449,8 +1452,10 @@ section {
   position: absolute;
   bottom: -35px;
   right: 0;
-  min-width: 150px;
-  min-height: 150px;
+  width: 150px;
+  height: 150px;
+  /* El texto se dimensiona según el círculo (unidades cqi) */
+  container-type: inline-size;
   background-color: rgba(10, 27, 46, 0.9);
   border-radius: 100px;
   border: 1px solid rgba(53, 224, 196, 0.3);
@@ -1532,8 +1537,10 @@ section {
 
 .tag-performance .gauge-valor {
   position: relative;
-  font-size: 33px;
-  margin-bottom: -6px;
+  font-size: 30px;           /* respaldo sin container queries */
+  font-size: 20cqi;          /* 30px en 150px, 25px en 125px */
+  line-height: 1.1;
+  margin-bottom: 1px;
   color: var(--oxygen);
   font-variant-numeric: tabular-nums;
   text-shadow: 0 0 14px rgba(53, 224, 196, 0.45);
@@ -1541,7 +1548,9 @@ section {
 
 .tag-performance p {
   position: relative;
-  font-size: 11px;
+  font-size: 9.5px;
+  font-size: 6.4cqi;         /* ~9.6px en 150px, 8px en 125px */
+  line-height: 1.2;
   letter-spacing: 0.08em;
   color: var(--text-on-dark);
 }
@@ -2128,8 +2137,8 @@ section {
   .img-performance .tag-performance {
     bottom: -65px;
     right: 0;
-    min-width: 125px;
-    min-height: 125px;
+    width: 125px;
+    height: 125px;
   }
 
   .site-footer {
