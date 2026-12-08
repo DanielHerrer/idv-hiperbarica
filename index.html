@@ -15,6 +15,8 @@
   <meta name="description" data-i18n-attr="content:footer.desc" content="Piso especializado en tecnología hiperbárica de alta calidad, ubicado en el centro de oftalmología con atención permanente y
           personalizada.">
 
+  <link rel="canonical" href="https://hyperidv.com.ar/" />
+
   <link rel="icon" href="./imgs/icon_hyper_idv.png" sizes="any">
   <!-- Favicon (RealFaviconGenerator) -->
   <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
@@ -45,6 +47,91 @@
   <meta name="twitter:title" content="Hyper IDV · Cámara hiperbárica en el Instituto de la Visión" />
   <meta name="twitter:description" content="Oxigenación hiperbárica de grado clínico en el Instituto de la Visión, Buenos Aires. Guardia activa 24 hs, atención personalizada y turnos por WhatsApp." />
 
+<!-- Datos estructurados (Google): quién es Hyper IDV -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://hyperidv.com.ar/#website",
+        "name": "Hyper IDV",
+        "alternateName": [
+          "Hyper I de V",
+          "Hyper Instituto de la Visión"
+        ],
+        "url": "https://hyperidv.com.ar/",
+        "inLanguage": "es-AR",
+        "publisher": {
+          "@id": "https://hyperidv.com.ar/#clinica"
+        }
+      },
+      {
+        "@type": "MedicalClinic",
+        "@id": "https://hyperidv.com.ar/#clinica",
+        "name": "Hyper IDV",
+        "alternateName": [
+          "Hyper I de V",
+          "Hyper Instituto de la Visión"
+        ],
+        "description": "Servicio de oxigenación hiperbárica de grado clínico en el Instituto de la Visión, Buenos Aires.",
+        "url": "https://hyperidv.com.ar/",
+        "logo": "https://hyperidv.com.ar/imgs/icon_hyper_idv.png",
+        "image": "https://hyperidv.com.ar/imgs/og-image.jpg",
+        "telephone": "+54 11 6091-2900",
+        "email": "turnos@institutodelavision.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Marcelo Torcuato de Alvear 2261",
+          "addressLocality": "Ciudad Autónoma de Buenos Aires",
+          "addressRegion": "CABA",
+          "addressCountry": "AR"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -34.5966306,
+          "longitude": -58.3996527
+        },
+        "hasMap": "https://maps.google.com/?q=Marcelo+Torcuato+de+Alvear+2261,+CABA",
+        "availableService": {
+          "@type": "MedicalTherapy",
+          "name": "Oxigenoterapia hiperbárica"
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "Turnos y consultas",
+          "telephone": "+54 11 6091-2900",
+          "availableLanguage": [
+            "es",
+            "en",
+            "pt"
+          ],
+          "hoursAvailable": {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday"
+            ],
+            "opens": "09:00",
+            "closes": "18:00"
+          }
+        },
+        "parentOrganization": {
+          "@type": "MedicalOrganization",
+          "name": "Instituto de la Visión",
+          "url": "https://institutodelavision.com",
+          "sameAs": [
+            "https://www.instagram.com/institutodelavision/"
+          ]
+        }
+      }
+    ]
+  }
+  </script>
+
   <!-- Sitemap -->
   <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
 
@@ -64,7 +151,7 @@
     rel="stylesheet">
 
   <!-- Estilos -->
-  <link rel="stylesheet" href="styles.css?v=14">
+  <link rel="stylesheet" href="styles.css?v=16">
 </head>
 
 <body>
@@ -85,9 +172,9 @@
 
     <nav class="nav" data-i18n-attr="aria-label:nav.label" aria-label="Navegación principal">
       <a href="index.html" class="nav-logo">
-        <img class="logo-claro" src="./imgs/logo_hyper_idv.png" alt="Logo del Instituto de la Visión"
+        <img class="logo-claro" src="./imgs/logo_hyper_idv.png" alt="Hyper IDV"
           data-i18n-attr="alt:nav.logo">
-        <img class="logo-oscuro" src="./imgs/logo_hyper_idv_white.png" alt="Logo del Instituto de la Visión"
+        <img class="logo-oscuro" src="./imgs/logo_hyper_idv_white.png" alt="Hyper IDV"
           data-i18n-attr="alt:nav.logo">
       </a>
 
@@ -335,7 +422,7 @@
       <!-- Peak Performance -->
       <div class="flex-performance">
         <div class="head-performance">
-          <h1 data-i18n="perf.titulo">Máximo Rendimiento</h1>
+          <h2 data-i18n="perf.titulo">Máximo Rendimiento</h2>
           <p data-i18n="perf.p">No solo te recuperás, te preparás para rendir al máximo. La elección de atletas de alto nivel y
             profesionales que buscan potenciar su bienestar y desempeño.
           </p>
@@ -396,7 +483,7 @@
   <footer class="site-footer">
     <div class="footer-top">
       <div class="footer-top-l">
-        <img src="./imgs/logo_hyper_idv_white.png" alt="">
+        <img src="./imgs/logo_hyper_idv_white.png" alt="Hyper IDV">
         <p>Marcelo Torcuato de Alvear 2261, CABA</p>
         <p data-i18n="footer.llamar">Llamar al 6091-2900</p>
         <p data-i18n="footer.desc">Piso especializado en tecnología hiperbárica de alta calidad, ubicado en el centro de oftalmología con
@@ -471,6 +558,7 @@
         <p data-i18n="footer.dev">Desarrollado por Daniel
           Herrera</p>
       </a>
+      <p class="footer-marca">© 2026 Hyper IDV · Instituto de la Visión</p>
     </div>
   </footer>
 
@@ -507,7 +595,7 @@
   </div>
 
   <!-- Scripts (defer = se ejecuta tras cargar el HTML) -->
-  <script src="i18n.js?v=7" defer></script>
+  <script src="i18n.js?v=8" defer></script>
   <script src="script.js?v=9" defer></script>
 
 
