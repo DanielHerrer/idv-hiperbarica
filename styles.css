@@ -733,6 +733,8 @@ section {
 }
 
 .hud-icon--late i {
+  position: relative;
+  top: 2px;
   animation: latido 1.6s ease-in-out infinite;
 }
 
