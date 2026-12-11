@@ -170,7 +170,7 @@ const TRADUCCIONES = {
     "tyc.h1": "Terms and privacy",
     "tyc.intro":
       "Terms of use and privacy for Hyper IDV, the informational site for the hyperbaric service of Instituto de la Visión.",
-    "tyc.fecha": "Last updated: December 7, 2026",
+    "tyc.fecha": "Last updated: December 11, 2026",
 
     "tyc.s1.t": "1. About this site",
     "tyc.s1.p1":
@@ -196,13 +196,17 @@ const TRADUCCIONES = {
     "tyc.s4.p3":
       "The Agency for Access to Public Information (Agencia de Acceso a la Información Pública), as the supervisory authority under Law No. 25,326, is empowered to handle complaints and claims filed by anyone whose rights are affected by non-compliance with personal data protection regulations.",
 
-    "tyc.s5.t": "5. Preferences saved on your device",
+    "tyc.s5.t": "5. Preferences, cookies and statistics",
     "tyc.s5.p1":
-      "To remember the selected language and light or dark mode, the site saves those two preferences in the browser's local storage. This information stays only on the user's device, does not identify the person and is not sent to any server. This site does not use its own tracking or advertising cookies. Preferences can be deleted at any time from the browser settings.",
+      "To remember the selected language and light or dark mode, the site saves those two preferences in the browser's local storage. This information stays only on the user's device, does not identify the person and is not sent to any server. Preferences can be deleted at any time from the browser settings.",
+    "tyc.s5.p2":
+      "To understand how the site is used and improve it, we use Google Analytics, a measurement service by Google. Analytics stores first-party cookies (such as <code>_ga</code>) and collects aggregated browsing statistics: pages visited, time on site, device and browser type, approximate location (country or city) and clicks on the contact buttons. This data is not used for advertising or to identify individuals, and Google Analytics does not store IP addresses.",
+    "tyc.s5.p3":
+      `If you do not want to be measured, you can block or delete cookies in your browser settings, or install the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">Google Analytics opt-out browser add-on</a>.`,
 
     "tyc.s6.t": "6. Third-party services and links",
     "tyc.s6.p1":
-      "To work, the site uses third-party services such as Google Maps (location map), Google Fonts (typefaces) and cdnjs (icons). When loaded, these services may receive technical connection data, such as the IP address, and are governed by their own policies.",
+      "To work, the site uses third-party services such as Google Maps (location map), Google Analytics (usage statistics), Google Fonts (typefaces) and cdnjs (icons). When loaded, these services may receive technical connection data, such as the IP address, and are governed by their own policies.",
     "tyc.s6.p2":
       "The site also includes links to the Institute's official website, Instagram, Facebook and WhatsApp, among others. The Institute does not control and is not responsible for the content, availability or privacy practices of third-party sites or services.",
 
@@ -381,7 +385,7 @@ const TRADUCCIONES = {
     "tyc.h1": "Termos e privacidade",
     "tyc.intro":
       "Condições de uso e privacidade do Hyper IDV, o site informativo do serviço hiperbárico do Instituto de la Visión.",
-    "tyc.fecha": "Última atualização: 7 de dezembro de 2026",
+    "tyc.fecha": "Última atualização: 11 de dezembro de 2026",
 
     "tyc.s1.t": "1. Sobre este site",
     "tyc.s1.p1":
@@ -407,13 +411,17 @@ const TRADUCCIONES = {
     "tyc.s4.p3":
       "A Agência de Acesso à Informação Pública (Agencia de Acceso a la Información Pública), como órgão de controle da Lei n.º 25.326, tem a atribuição de atender às denúncias e reclamações apresentadas por quem tiver seus direitos afetados pelo descumprimento das normas de proteção de dados pessoais.",
 
-    "tyc.s5.t": "5. Preferências salvas no dispositivo",
+    "tyc.s5.t": "5. Preferências, cookies e estatísticas",
     "tyc.s5.p1":
-      "Para lembrar o idioma e o modo claro ou escuro escolhidos, o site salva essas duas preferências no armazenamento local do navegador do usuário. Essa informação fica apenas no seu dispositivo, não identifica a pessoa e não é enviada a nenhum servidor. Este site não utiliza cookies próprios de rastreamento nem de publicidade. As preferências podem ser apagadas a qualquer momento nas configurações do navegador.",
+      "Para lembrar o idioma e o modo claro ou escuro escolhidos, o site salva essas duas preferências no armazenamento local do navegador do usuário. Essa informação fica apenas no seu dispositivo, não identifica a pessoa e não é enviada a nenhum servidor. As preferências podem ser apagadas a qualquer momento nas configurações do navegador.",
+    "tyc.s5.p2":
+      "Para entender como o site é usado e melhorá-lo, utilizamos o Google Analytics, um serviço de medição do Google. O Analytics salva cookies próprios (como <code>_ga</code>) e coleta dados estatísticos de navegação de forma agregada: páginas visitadas, tempo de permanência, tipo de dispositivo e navegador, localização aproximada (país ou cidade) e cliques nos botões de contato. Esses dados não são usados para fins publicitários nem para identificar pessoas, e o Google Analytics não armazena endereços IP.",
+    "tyc.s5.p3":
+      `Se você não quiser ser medido, pode bloquear ou apagar os cookies nas configurações do seu navegador ou instalar o <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">complemento de desativação do Google Analytics</a>.`,
 
     "tyc.s6.t": "6. Serviços e links de terceiros",
     "tyc.s6.p1":
-      "Para funcionar, o site utiliza serviços de terceiros, como Google Maps (mapa de localização), Google Fonts (tipografias) e cdnjs (ícones). Ao serem carregados, esses serviços podem receber dados técnicos da conexão, como o endereço IP, e se regem por suas próprias políticas.",
+      "Para funcionar, o site utiliza serviços de terceiros, como Google Maps (mapa de localização), Google Analytics (estatísticas de uso), Google Fonts (tipografias) e cdnjs (ícones). Ao serem carregados, esses serviços podem receber dados técnicos da conexão, como o endereço IP, e se regem por suas próprias políticas.",
     "tyc.s6.p2":
       "O site também inclui links para o site oficial do Instituto, Instagram, Facebook e WhatsApp, entre outros. O Instituto não controla nem se responsabiliza pelo conteúdo, disponibilidade ou práticas de privacidade de sites ou serviços de terceiros.",
 

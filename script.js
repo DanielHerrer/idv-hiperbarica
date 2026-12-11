@@ -19,6 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initWhatsApp();
   initReveal();
   initGauge();
+  initAnalytics();
   initFaq();
   document.querySelectorAll(".ticker").forEach((t) => initTicker(t));
 });
@@ -162,6 +163,41 @@ function initGauge() {
       { threshold: 0.6 }
     );
     obs.observe(gauge);
+  });
+}
+
+/* ------------------------------------------------------------
+   0c. Google Analytics: clics en los medios de contacto
+   Envía un evento por cada intento de contacto, con la sección
+   de la página desde donde se hizo. Si Analytics no está
+   activo (pruebas locales o bloqueadores), no hace nada.
+   ------------------------------------------------------------ */
+function initAnalytics() {
+  const tipoDeLink = (href) => {
+    if (href.includes("wa.me/")) return "contacto_whatsapp";
+    if (href.startsWith("tel:")) return "contacto_telefono";
+    if (href.startsWith("mailto:")) return "contacto_email";
+    if (href.includes("institutodelavision.com/turno")) return "solicitar_turno";
+    return null;
+  };
+
+  const ubicacion = (el) => {
+    if (el.closest(".wa-widget")) return "widget_whatsapp";
+    if (el.closest("footer")) return "footer";
+    if (el.closest("header")) return "header";
+    const seccion = el.closest("section[id], section[aria-label], section");
+    return seccion?.id || seccion?.getAttribute("aria-label") || "pagina";
+  };
+
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest("a[href]");
+    if (!link || typeof gtag !== "function") return;
+    const evento = tipoDeLink(link.getAttribute("href"));
+    if (!evento) return;
+    gtag("event", evento, {
+      ubicacion: ubicacion(link),
+      pagina: location.pathname,
+    });
   });
 }
 
