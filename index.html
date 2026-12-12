@@ -30,6 +30,8 @@
           personalizada.">
 
   <link rel="canonical" href="https://hyperidv.com.ar/" />
+  <!-- Portada del video del inicio: se pide temprano porque es lo primero que se ve -->
+  <link rel="preload" as="image" href="./imgs/video_home_poster.jpg" fetchpriority="high" />
 
   <link rel="icon" href="./imgs/icon_hyper_idv.png" sizes="any">
   <!-- Favicon (RealFaviconGenerator) -->
@@ -165,7 +167,7 @@
     rel="stylesheet">
 
   <!-- Estilos -->
-  <link rel="stylesheet" href="styles.css?v=16">
+  <link rel="stylesheet" href="styles.css?v=19">
 </head>
 
 <body>
@@ -297,7 +299,20 @@
               <span class="hud-barra" aria-hidden="true"><span></span></span>
             </div>
           </div>
-          <img src="./imgs/machine_hyper1.jpg" alt="" width="1264" height="848" fetchpriority="high">
+          <!-- Video de presentación: versión liviana en celulares, completa en pantallas grandes.
+               muted + playsinline permiten el autoplay en iOS/Android; el poster se ve mientras carga
+               o si el dispositivo bloquea la reproducción (ahorro de batería / datos). -->
+          <video class="home-video" autoplay muted loop playsinline preload="auto"
+            poster="./imgs/video_home_poster.jpg" width="1264" height="848"
+            disablepictureinpicture disableremoteplayback aria-hidden="true">
+            <source src="./videos/video_home_mobile.mp4" type="video/mp4" media="(max-width: 767px)">
+            <source src="./videos/video_home.mp4" type="video/mp4">
+          </video>
+          <!-- Toda la foto/video es un botón que abre el visor a pantalla completa -->
+          <button type="button" class="video-ampliar" aria-haspopup="dialog" aria-controls="video-modal"
+            data-i18n-attr="aria-label:video.ampliarAria" aria-label="Ver el video en pantalla completa">
+            <span class="video-ampliar-pill" aria-hidden="true"><i class="fa-solid fa-expand"></i><span data-i18n="video.ampliar">Ver en grande</span></span>
+          </button>
         </div>
       </div>
 
@@ -576,6 +591,29 @@
     </div>
   </footer>
 
+  <!-- Visor del video a pantalla completa (se abre al tocar el video del inicio) -->
+  <div class="video-modal" id="video-modal" role="dialog" aria-modal="true" aria-labelledby="video-modal-titulo" hidden>
+    <div class="video-modal-fondo" data-cerrar-video></div>
+    <h2 id="video-modal-titulo" class="sr-only" data-i18n="video.titulo">Video de la cámara hiperbárica Revitalair</h2>
+
+    <button type="button" class="video-modal-btn video-modal-cerrar" data-cerrar-video>
+      <i class="fa-solid fa-xmark" aria-hidden="true"></i><span data-i18n="video.cerrar">Cerrar</span>
+    </button>
+
+    <div class="video-modal-marco">
+      <video class="video-modal-player" muted loop playsinline preload="none" poster="./imgs/video_home_poster.jpg"
+        disablepictureinpicture disableremoteplayback aria-hidden="true"></video>
+    </div>
+
+    <div class="video-modal-barra">
+      <button type="button" class="video-modal-btn video-modal-pausa">
+        <i class="fa-solid fa-pause" aria-hidden="true"></i><span class="video-modal-pausa-txt">Pausar</span>
+      </button>
+      <p class="video-modal-girar" data-i18n="video.girar"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i> Girá el teléfono para verlo más grande</p>
+      <p class="video-modal-ayuda" data-i18n="video.ayuda">Para volver, tocá «Cerrar» o el botón atrás de tu teléfono.</p>
+    </div>
+  </div>
+
   <!-- Widget flotante de WhatsApp -->
   <div class="wa-widget" id="wa-widget">
     <!-- Popup de chat -->
@@ -609,8 +647,8 @@
   </div>
 
   <!-- Scripts (defer = se ejecuta tras cargar el HTML) -->
-  <script src="i18n.js?v=9" defer></script>
-  <script src="script.js?v=10" defer></script>
+  <script src="i18n.js?v=10" defer></script>
+  <script src="script.js?v=12" defer></script>
 
 
 </body>

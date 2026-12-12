@@ -14,6 +14,8 @@ document.addEventListener("DOMContentLoaded", () => {
   initIdioma();
   initTema();
   initNav();
+  initHomeVideo();
+  initVideoModal();
   initReels();
   initMapaLoader();
   initWhatsApp();
@@ -247,6 +249,184 @@ function initNav() {
    Se reproducen (sin sonido) solo mientras están en pantalla.
    Con movimiento reducido no arrancan solos: quedan los controles.
    ------------------------------------------------------------ */
+/* ------------------------------------------------------------
+   Video del inicio
+   - Con "reducir movimiento" o "ahorro de datos": queda la portada quieta.
+   - Se pausa cuando sale de pantalla (ahorra batería y CPU).
+   - Si el navegador bloquea el autoplay (ej. iOS en modo bajo
+     consumo), simplemente se ve la portada.
+   ------------------------------------------------------------ */
+function initHomeVideo() {
+  const video = document.querySelector(".home-video");
+  if (!video) return;
+
+  const sinMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const ahorroDatos = navigator.connection?.saveData === true;
+
+  if (sinMovimiento || ahorroDatos) {
+    video.removeAttribute("autoplay");
+    video.pause();
+    video.preload = "none";
+    return;
+  }
+
+  const reproducir = () => video.play().catch(() => {});
+
+  if (!("IntersectionObserver" in window)) {
+    reproducir();
+    return;
+  }
+
+  new IntersectionObserver(
+    ([entrada]) => (entrada.isIntersecting ? reproducir() : video.pause()),
+    { threshold: 0.25 }
+  ).observe(video);
+}
+
+/* ------------------------------------------------------------
+   Visor del video a pantalla completa
+   Se abre al tocar el video del inicio, con una animación que lo
+   "agranda" desde su lugar. Pensado para que sea fácil de salir:
+   botón grande "Cerrar", tecla Esc, tocar fuera del video o el
+   botón ATRÁS del teléfono/navegador (se usa el historial).
+   ------------------------------------------------------------ */
+function initVideoModal() {
+  const modal = document.getElementById("video-modal");
+  const disparador = document.querySelector(".video-ampliar");
+  if (!modal || !disparador) return;
+
+  const heroVideo = document.querySelector(".home-video");
+  const player = modal.querySelector(".video-modal-player");
+  const btnCerrar = modal.querySelector(".video-modal-cerrar");
+  const btnPausa = modal.querySelector(".video-modal-pausa");
+  const sinMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const FUENTE_HD = "./videos/video_home.mp4";
+
+  let abierto = false;
+  let ultimoFoco = null;
+
+  /* Botón Pausar / Reproducir */
+  const actualizarPausa = () => {
+    const pausado = player.paused;
+    btnPausa.querySelector("i").className = pausado ? "fa-solid fa-play" : "fa-solid fa-pause";
+    btnPausa.querySelector(".video-modal-pausa-txt").textContent =
+      t(pausado ? "video.reproducir" : "video.pausar");
+  };
+  const alternarPausa = () => (player.paused ? player.play().catch(() => {}) : player.pause());
+
+  player.addEventListener("play", actualizarPausa);
+  player.addEventListener("pause", actualizarPausa);
+  document.addEventListener("idioma:cambio", actualizarPausa);
+
+  /* Animación: el video crece desde su posición en la página (o vuelve a ella) */
+  const animar = (volver) => {
+    if (sinMovimiento || !player.animate) return null;
+    const desde = disparador.getBoundingClientRect();
+    const hasta = player.getBoundingClientRect();
+    if (!hasta.width || !desde.width) return null;
+    const dx = desde.left + desde.width / 2 - (hasta.left + hasta.width / 2);
+    const dy = desde.top + desde.height / 2 - (hasta.top + hasta.height / 2);
+    const escala = desde.width / hasta.width;
+    const cuadros = [
+      { transform: `translate(${dx}px, ${dy}px) scale(${escala})` },
+      { transform: "none" },
+    ];
+    return player.animate(volver ? cuadros.reverse() : cuadros, {
+      duration: volver ? 320 : 450,
+      easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+    });
+  };
+
+  /* Continúa desde el mismo segundo que se estaba viendo */
+  const sincronizar = (destino, origen) => {
+    if (!origen) return;
+    const ir = () => {
+      try { destino.currentTime = origen.currentTime; } catch (e) { /* sin metadata aún */ }
+    };
+    if (destino.readyState >= 1) ir();
+    else destino.addEventListener("loadedmetadata", ir, { once: true });
+  };
+
+  function abrir() {
+    if (abierto) return;
+    abierto = true;
+    ultimoFoco = document.activeElement;
+
+    if (!player.getAttribute("src")) {
+      player.src = FUENTE_HD;
+      player.preload = "auto";
+    }
+    sincronizar(player, heroVideo);
+    heroVideo?.pause();
+
+    modal.hidden = false;
+    document.documentElement.classList.add("modal-abierto");
+    requestAnimationFrame(() => {
+      modal.classList.add("abierto");
+      animar(false);
+    });
+
+    player.play().catch(() => {});
+    actualizarPausa();
+    btnCerrar.focus({ preventScroll: true });
+
+    // Una entrada en el historial: el botón ATRÁS cierra el visor en vez de salir de la web
+    history.pushState({ videoModal: true }, "");
+  }
+
+  function cerrarVisor() {
+    if (!abierto) return;
+    abierto = false;
+    modal.classList.remove("abierto");
+
+    const terminar = () => {
+      modal.hidden = true;
+      player.pause();
+      document.documentElement.classList.remove("modal-abierto");
+      if (heroVideo?.autoplay) {
+        sincronizar(heroVideo, player);
+        heroVideo.play().catch(() => {});
+      }
+      ultimoFoco?.focus?.({ preventScroll: true });
+    };
+
+    const anim = animar(true);
+    if (anim) anim.finished.then(terminar, terminar);
+    else terminar();
+  }
+
+  // Cerrar con los botones: se vuelve atrás en el historial y "popstate" cierra el visor
+  const cerrar = () => {
+    if (history.state?.videoModal) history.back();
+    else cerrarVisor();
+  };
+
+  window.addEventListener("popstate", () => {
+    if (abierto) cerrarVisor();
+  });
+
+  disparador.addEventListener("click", abrir);
+  btnPausa.addEventListener("click", alternarPausa);
+  player.addEventListener("click", alternarPausa);
+  modal.querySelectorAll("[data-cerrar-video]").forEach((el) => el.addEventListener("click", cerrar));
+
+  modal.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      cerrar();
+      return;
+    }
+    // Mantener el foco dentro del visor
+    if (e.key === "Tab") {
+      const focos = [btnCerrar, btnPausa];
+      const i = focos.indexOf(document.activeElement);
+      const siguiente = e.shiftKey ? (i <= 0 ? focos.length - 1 : i - 1) : (i + 1) % focos.length;
+      e.preventDefault();
+      focos[siguiente].focus();
+    }
+  });
+}
+
 function initReels() {
   const videos = document.querySelectorAll(".reel-video");
   if (!videos.length || !("IntersectionObserver" in window)) return;
